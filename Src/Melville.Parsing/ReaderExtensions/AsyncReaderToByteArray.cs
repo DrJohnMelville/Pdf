@@ -22,7 +22,7 @@ public readonly struct AsyncReaderToByteArray(IAsyncReader reader, bool rentFina
     /// </summary>
     /// <returns>A pair containing the byte array and an int of the number of bytes used.  If the
     /// buffer is not rented from the ArrayPool, it will be precisely the correct size.</returns>
-    public (byte[], int) Read()
+    public (byte[] Buffer, int UsedLength) Read()
     {
         while (true)
         {
@@ -38,7 +38,7 @@ public readonly struct AsyncReaderToByteArray(IAsyncReader reader, bool rentFina
     /// </summary>
     /// <returns>A pair containing the byte array and an int of the number of bytes used.  If the
     /// buffer is not rented from the ArrayPool, it will be precisely the correct size.</returns>
-    public async ValueTask<(byte[], int)> ReadAsync()
+    public async ValueTask<(byte[] Buffer, int UsedLength)> ReadAsync()
     {
         while (true)
         {

@@ -13,6 +13,8 @@ using Melville.Hacks;
 using Melville.INPC;
 
 using Melville.Parsing.MultiplexSources;
+using Melville.Parsing.ReaderExtensions;
+using Melville.Pdf.LowLevel.Parsing.ObjectParsers.IndirectValues;
 using Melville.StreamInterfaces;
 using Melville.StreamInterfaces.Adapters;
 using Melville.StreamInterfaces.ParsingBuffers;
@@ -73,9 +75,9 @@ public partial class SFnt : ListOf1GenericFont, IDisposable
     public async Task<byte[]> GetTableBytesAsync(TableRecord table)
     {
         var ret = new byte[table.Length];
-        using var stream = source.ReadFrom(table.Offset);
-        await ret.FillBufferAsync(0, ret.Length, stream).CA();
-        return ret;
+        using var _ = Force.Using(source.ReaderFrom(table.Offset), out var stream);
+        return (await new AsyncReaderToByteArray(
+            new LimitedReader(stream) { LengthLimit = table.Length }, false).ReadAsync().CA()).Buffer;
     }
 
     /// <inheritdoc />

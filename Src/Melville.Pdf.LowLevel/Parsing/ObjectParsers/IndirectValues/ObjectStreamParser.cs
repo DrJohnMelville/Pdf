@@ -68,8 +68,7 @@ internal class ObjectStreamParser(
         private async Task<PdfIndirectObject> ReadValueAsync(RootObjectParser rootObjectParser, int i)
         {
             limiter.LengthLimit = initialOffset + numbers[LengthIndex(i + 1)];
-#warning we need to replace reflection with an api here.
-            pr.Buffer.SetProperty("DoneReadingSource", false);
+            pr.Buffer.DoneReadingSource = false;
             await pr.Buffer.AdvanceToRelativePositionAsync(initialOffset + numbers[LengthIndex(i)]);
             var value = await rootObjectParser.ParseAsync().CA();
             return value;
