@@ -11,6 +11,7 @@ using Melville.Pdf.Wpf.Controls;
 using Melville.Pdf.Model.OptionalContent;
 using Melville.Parsing.MultiplexSources;
 using Melville.StreamInterfaces.Streams;
+using Melville.StreamInterfaces.Adapters;
 
 namespace Melville.Pdf.ComparingReader.Viewers.WindowsViewer;
 
@@ -28,8 +29,10 @@ public class WindowsImageRenderer : IImageRenderer
 
     public async ValueTask SetSourceAsync(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
+
         document = null;
-        document = await PdfDocument.LoadFromStreamAsync(pdfBits.ReaderFrom(0).AsStream().AsRandomAccessStream(), 
+        using var _ = Force.Using(pdfBits.ReaderFrom(0), out var multiplexReader);
+        document = await PdfDocument.LoadFromStreamAsync(multiplexReader.AsStream().AsRandomAccessStream(), 
             (await passwordSource.GetPasswordAsync()).Item1);
         TrySetPageCount((int)document.PageCount);
     }

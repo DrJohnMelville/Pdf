@@ -28,7 +28,7 @@
                IsOpen="{Binding IsChecked, ElementName=PopupButton}">
             <Border BorderBrush="Black" BorderThickness="1" Background="LightGray">
                 <StackPanel>
-                    <TreeView ItemsSource="{Binding OptionalContent, PresentationTraceSources.TraceLevel =High}">
+                    <TreeView ItemsSource="{Binding OptionalContent}">
                         <TreeView.ItemTemplate>
                             <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                                 <CheckBox Content="{Binding Name}" 
