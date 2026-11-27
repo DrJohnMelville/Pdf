@@ -6,6 +6,7 @@ using Melville.MVVM.Wpf.DiParameterSources;
 using Melville.MVVM.Wpf.EventBindings.SearchTree;
 using Melville.MVVM.Wpf.MvvmDialogs;
 using Melville.MVVM.Wpf.ViewFrames;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.LowLevelViewerParts.LowLevelViewer;
 
 namespace Melville.Pdf.LowLevelViewer.MainDisplay;
@@ -40,7 +41,7 @@ public partial class MainDisplayViewModel
         }
     }
 
-    private void OpenPdfFile(Stream pdfFile, [FromServices] LowLevelViewModel newModel)
+    private void OpenPdfFile(IMultiplexSource pdfFile, [FromServices] LowLevelViewModel newModel)
     {
         newModel.SetStream(pdfFile);
         Model = newModel;

@@ -1,4 +1,5 @@
 ﻿using Melville.INPC;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.ComparingReader.Renderers;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
 using Melville.Pdf.Model;
@@ -18,7 +19,7 @@ namespace Melville.Pdf.ComparingReader.Viewers.GenericImageViewers;
 
 public interface IImageRenderer
 {
-    ValueTask SetSourceAsync(Stream pdfBits, IPasswordSource source);
+    ValueTask SetSourceAsync(IMultiplexSource pdfBits, IPasswordSource source);
     ValueTask<ImageSource> LoadPageAsync(int page);
     IOptionalContentState? OptionalContentState { get; }
 }
@@ -30,7 +31,7 @@ public abstract partial class MelvillePdfRenderer : IImageRenderer
 
     public IOptionalContentState? OptionalContentState => source?.OptionalContentState;
 
-    public async ValueTask SetSourceAsync(Stream pdfBits, IPasswordSource passwordSource)
+    public async ValueTask SetSourceAsync(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
         source = null;
         // if the reader throws I want the CodeSource to be null
@@ -78,13 +79,13 @@ public partial class ImageViewerViewModel : IRenderer
     }
 
 
-    public async void SetTarget(Stream pdfBits, IPasswordSource passwordSource)
+    public async void SetTarget(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
         fileParseSucceeded = await LoadStreamAsync(pdfBits, passwordSource);
         SetPage(pageSelector.Page);
     }
 
-    private async ValueTask<bool> LoadStreamAsync(Stream pdfBits, IPasswordSource passwordSource)
+    private async ValueTask<bool> LoadStreamAsync(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
         try
         {

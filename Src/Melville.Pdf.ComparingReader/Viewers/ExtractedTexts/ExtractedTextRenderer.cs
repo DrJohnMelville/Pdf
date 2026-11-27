@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using Melville.INPC;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.ComparingReader.Renderers;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
 using Melville.Pdf.Model;
@@ -10,7 +11,7 @@ namespace Melville.Pdf.ComparingReader.Viewers.ExtractedTexts
     {
         public string DisplayName => "Extracted Text";
         [AutoNotify] private object renderTarget = "No Document Loaded";
-        public async void SetTarget(Stream pdfBits, IPasswordSource passwordSource)
+        public async void SetTarget(IMultiplexSource pdfBits, IPasswordSource passwordSource)
         {
             var model = new ExtractedTextViewModel(
                 await new PdfReader(passwordSource).ReadFromAsync(pdfBits));

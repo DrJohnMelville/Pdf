@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using Melville.INPC;
 using Melville.MVVM.Wpf.DiParameterSources;
 using Melville.MVVM.Wpf.MvvmDialogs;
-
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.ComparingReader.Renderers;
 using Melville.Pdf.FormReader;
 using Melville.Pdf.FormReader.Interface;
@@ -21,7 +21,7 @@ public partial class FormViewerViewModel: IRenderer
     public string DisplayName => "Form Viewer";
     public object RenderTarget => this;
     public IPdfForm? Form { get; private set; } 
-    public async void SetTarget(Stream pdfBits, IPasswordSource passwordSource)
+    public async void SetTarget(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
         try
         {

@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using Melville.INPC;
 using Melville.MVVM.WaitingServices;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
 using Melville.Pdf.LowLevelViewerParts.LowLevelViewer.DocumentParts;
 using Melville.Pdf.LowLevelViewerParts.LowLevelViewer.DocumentParts.References;
@@ -25,12 +26,12 @@ public partial class LowLevelViewModel
         this.waiter = waiter;
     }
 
-    public async void SetStream(Stream source)
+    public async void SetStream(IMultiplexSource source)
     {
         ParsedDoc = await TryParseAsync(source);
     }
 
-    private async Task<ParsedLowLevelDocument> TryParseAsync(Stream source)
+    private async Task<ParsedLowLevelDocument> TryParseAsync(IMultiplexSource source)
     {
         try
         {

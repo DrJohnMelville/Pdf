@@ -3,8 +3,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading.Tasks;
 using Melville.INPC;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.ComparingReader.Renderers;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
+using Melville.StreamInterfaces.Adapters;
+using Melville.StreamInterfaces.Streams;
 
 namespace Melville.Pdf.ComparingReader.Viewers.SystemViewers;
 
@@ -13,9 +16,9 @@ public partial class SystemRenderViewModel: IRenderer
     public string DisplayName => "Shell Viewer";
     public object RenderTarget => this;
     [AutoNotify] private string message = "";
-    private Stream? savedTarget;
+    private IMultiplexSource? savedTarget;
 
-    public void SetTarget(Stream pdfBits, IPasswordSource source) => 
+    public void SetTarget(IMultiplexSource pdfBits, IPasswordSource source) => 
         savedTarget = pdfBits;
     public void SetPage(int page) { /* Do Nothing -- has no current page concept*/ }
 
@@ -40,8 +43,8 @@ public partial class SystemRenderViewModel: IRenderer
         var name = UniquePdfName();
         using (var file = File.OpenWrite(name))
         {
-            savedTarget.Seek(0, SeekOrigin.Begin);
-            await savedTarget.CopyToAsync(file);
+            using var _ = Force.Using(savedTarget.ReaderFrom(0), out var reader);
+            await reader.AsStream().CopyToAsync(file);
         }
 
         return name;

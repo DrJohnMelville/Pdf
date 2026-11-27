@@ -13,7 +13,7 @@ public interface IRenderer
 {
     string DisplayName { get; }
     object RenderTarget { get; }
-    void SetTarget(Stream pdfBits, IPasswordSource passwordSource);
+    void SetTarget(IMultiplexSource pdfBits, IPasswordSource passwordSource);
     void SetPage( int page);
 }
 
@@ -21,7 +21,7 @@ public interface IMultiRenderer
 {
     object RenderTarget { get; }
     void SetTarget(IMultiplexSource pdfBits, int showPage = 1);
-    Stream GetCurrentTargetReader();
+    IMultiplexSource GetCurrentTargetReader();
 }
 
 public partial class RendererViewModel
@@ -70,10 +70,9 @@ public abstract partial class MultiRenderer : IMultiRenderer
         pageSelector.SetPageSilent(showPage);
         foreach (var renderer in Renderers)
         {
-            renderer.SetTarget(pdfBits.ReadFrom(0), 
-                new OneShotPasswordSource(passwordSource));
+            renderer.SetTarget(pdfBits,  new OneShotPasswordSource(passwordSource));
         }
     }
 
-    public Stream GetCurrentTargetReader() => (currentTarget != null ? ((IMultiplexSource)currentTarget).ReadFrom(0) : null) as Stream ?? new MemoryStream();
+    public IMultiplexSource GetCurrentTargetReader() => currentTarget ?? MultiplexSourceFactory.Create([]);
 }

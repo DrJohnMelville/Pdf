@@ -12,6 +12,7 @@ using Melville.Pdf.LowLevelViewerParts.LowLevelViewer.DocumentParts.References;
 using Melville.Pdf.Model.Documents;
 using Melville.Pdf.Wpf.Controls;
 using Melville.StreamInterfaces;
+using Melville.StreamInterfaces.Streams;
 
 namespace Melville.Pdf.ComparingReader.REPLs;
 
@@ -28,9 +29,11 @@ public readonly struct ReplViewModelFactory
 
     public async ValueTask<ReplViewModel> CreateAsync(CrossReference? crossReference)
     {
-        var srcReader = renderer.GetCurrentTargetReader();
+        using var srcReader = renderer.GetCurrentTargetReader();
+        using var src2Reader = srcReader.ReaderFrom(0).AsStream();
+#warning fix this to load a byte stream directly
         var buffer = new byte[srcReader.Length];
-        await buffer.FillBufferAsync(0, (int)srcReader.Length, srcReader);
+        await buffer.FillBufferAsync(0, (int)srcReader.Length, src2Reader);
         var doc = await PdfDocument.ReadAsync(new MemoryStream(buffer));
 
         if (crossReference.HasValue && doc.LowLevel.Objects.TryGetValue(

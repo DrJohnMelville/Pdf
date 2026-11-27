@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using Melville.FileSystem;
 using Melville.MVVM.WaitingServices;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.LowLevel;
 using Melville.Pdf.LowLevel.Model.Document;
 using Melville.Pdf.LowLevel.Model.Objects;
@@ -11,8 +12,7 @@ namespace Melville.Pdf.LowLevelViewerParts.LowLevelViewer.DocumentParts;
 
 public interface IPartParser
 {
-    Task<ParsedLowLevelDocument> ParseAsync(IFile source, IWaitingService waiting);
-    public Task<ParsedLowLevelDocument> ParseAsync(Stream source, IWaitingService waiting);
+   public Task<ParsedLowLevelDocument> ParseAsync(IMultiplexSource source, IWaitingService waiting);
 }
 
 public class PartParser: IPartParser
@@ -24,13 +24,7 @@ public class PartParser: IPartParser
         this.passwordSource = passwordSource;
     }
 
-    public async Task<ParsedLowLevelDocument> ParseAsync(IFile source, IWaitingService waiting)
-    {
-        var openRead = await source.OpenRead();
-        return await ParseAsync(openRead, waiting);
-    }
-
-    public async Task<ParsedLowLevelDocument> ParseAsync(Stream source, IWaitingService waiting)
+    public async Task<ParsedLowLevelDocument> ParseAsync(IMultiplexSource source, IWaitingService waiting)
     {
         PdfLowLevelDocument lowlevel = await new PdfLowLevelReader(passwordSource).ReadFromAsync(source);
         var ret = await GenerateUIListAsync(waiting, lowlevel);

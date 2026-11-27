@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Melville.FileSystem;
 using Melville.Parsing.MultiplexSources;
 using Melville.Parsing.Streams;
+using Melville.Pdf.DataModelTests.StreamUtilities;
 using Melville.Pdf.LowLevel.Model.Conventions;
 using Melville.Pdf.LowLevel.Model.Document;
 using Melville.Pdf.LowLevel.Writers.Builder;
@@ -30,6 +31,8 @@ public static class BuilderShortcuts
 
     public static async Task<IFile> AsFileAsync(this ILowLevelDocumentCreator creator, byte major = 1, byte minor = 7) =>
         new MemoryFile("S:\\d.pdf", await creator.AsBytesAsync(major, minor));
+    public static async Task<IMultiplexSource> AsMultiplexSourceAsync(this ILowLevelDocumentCreator creator, byte major = 1, byte minor = 7) =>
+        new MemoryMultiplexer( await creator.AsBytesAsync(major, minor));
 
     public static async Task<String> AsStringAsync(this ILowLevelDocumentCreator creator, byte major = 1, byte minor = 7) =>
         ExtendedAsciiEncoding.ExtendedAsciiString(await creator.AsBytesAsync(major, minor));
@@ -51,6 +54,8 @@ public static class BuilderShortcuts
 
     public static async Task<IFile> AsFileAsync(this PdfLowLevelDocument creator) =>
         new MemoryFile("S:\\d.pdf", await creator.AsBytesAsync());
+    public static async Task<IMultiplexSource> AsMultiplexSource(this PdfLowLevelDocument creator) =>
+        new MemoryMultiplexer( await creator.AsBytesAsync());
 
     public static async Task<String> AsStringAsync(this PdfLowLevelDocument creator) =>
         ExtendedAsciiEncoding.ExtendedAsciiString(await creator.AsBytesAsync());

@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Melville.MVVM.WaitingServices;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.DataModelTests.Asserts;
 using Melville.Pdf.DataModelTests.ParsingTestUtils;
 using Melville.Pdf.LowLevel.Model.Conventions;
@@ -30,7 +31,7 @@ public class PartParserTest
     public async Task ParseHeaderAsync(byte major, byte minor)
     {
         using var model =  await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf(major, minor).AsFileAsync(),waitingService.Object);
+            await MinimalPdfParser.MinimalPdf(major, minor).AsMultiplexSource(),waitingService.Object);
         Assert.Equal($"PDF-{major}.{minor}", model.Root[0].Title);
     }
 
@@ -38,7 +39,7 @@ public class PartParserTest
     public async Task ParseFinalDictionaryAsync()
     {
         using var model = await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf().AsFileAsync(),
+            await MinimalPdfParser.MinimalPdf().AsMultiplexSource(),
             waitingService.Object);
         var trailerNode = model.Root.Last();
         Assert.Equal("Trailer: Dictionary", trailerNode.Title);
@@ -51,7 +52,7 @@ public class PartParserTest
     public async Task ReportWaitingTimeAsync()
     {
         using var model = await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf().AsFileAsync(),
+            await MinimalPdfParser.MinimalPdf().AsMultiplexSource(),
             waitingService.Object);
         waitingService.Verify(i=>i.WaitBlock("Loading File", 4, false), Times.Once);
         waitingService.Verify(i=>i.MakeProgress(It.IsAny<string?>()), Times.Exactly(4));
@@ -101,7 +102,7 @@ public class PartParserTest
     }
 
     private async Task<ParsedLowLevelDocument> CreateParsedFileAsync(ILowLevelDocumentCreator builder) => 
-        (await sut.ParseAsync(await builder.AsFileAsync(), waitingService.Object));
+        (await sut.ParseAsync(await builder.AsMultiplexSourceAsync(), waitingService.Object));
 
     [Test] public Task RenderDoubleValueAsync()=>TestSingleElementAsync(3.14, "3.14");
     [Test] public Task RenderIntegerValueAsync()=>TestSingleElementAsync(314, "314");

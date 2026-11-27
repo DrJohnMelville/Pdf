@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Windows.Media;
 using Melville.INPC;
+using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.ComparingReader.Renderers;
 using Melville.Pdf.ImageExtractor;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
@@ -24,7 +25,7 @@ internal partial class ExtractedImagesViewModel: IRenderer
 
     private void OnCollapseImagesChanged() => SetPage(lastPage);
 
-    public async void SetTarget(Stream pdfBits, IPasswordSource passwordSource)
+    public async void SetTarget(IMultiplexSource pdfBits, IPasswordSource passwordSource)
     {
         renderer = await new PdfReader(passwordSource).ReadFromAsync(pdfBits);
         SetPage(1);
