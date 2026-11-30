@@ -32,7 +32,7 @@ public class LowLevelDocumentModifierTest
         using var ms = WritableBuffer.Create();
         using var writer = ms.WritingStream();
         await doc.WriteToAsync(writer);
-        using var readFrom = ms.ReadFrom(0);
+        using var readFrom = ms.ReaderFrom(0);
         return await new PdfLowLevelReader().ReadFromAsync(readFrom);
     }
 

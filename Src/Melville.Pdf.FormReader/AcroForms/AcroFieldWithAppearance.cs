@@ -42,7 +42,7 @@ internal partial class AcroFieldWithAppearance: AcroFormField
         using var stm = WritableBuffer.Create();
         using var writer = stm.WritingStream();
         WriteNewAppearnce(appearanceString, writer, textValue.Span, bytes.AsSpan(0,len));
-        using var reader = stm.ReadFrom(0);
+        using var reader = stm.ReaderFrom(0);
         target.ReplaceReferenceObject(apStreamRef, builder.AsStream(reader));
         ArrayPool<byte>.Shared.Return(bytes);
     }

@@ -67,7 +67,7 @@ internal partial class AcroPdfForm : IPdfForm
             new DictionaryBuilder()
                 .WithItem(KnownNames.Type, KnownNames.EmbeddedFile)
                 .WithFilter(FilterName.FlateDecode)
-                .AsStream(mbs.ReadFrom(0))
+                .AsStream(mbs.ReaderFrom(0))
             );
     }
 }

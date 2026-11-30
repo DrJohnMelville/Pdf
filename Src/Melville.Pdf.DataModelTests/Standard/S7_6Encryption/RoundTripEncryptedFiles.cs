@@ -14,6 +14,7 @@ using Melville.Pdf.LowLevel.Model.Objects.StringEncodings;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
 using Melville.Pdf.ReferenceDocuments.Infrastructure;
 using Melville.Pdf.ReferenceDocuments.LowLevel.Encryption;
+using Melville.StreamInterfaces;
 
 namespace Melville.Pdf.DataModelTests.Standard.S7_6Encryption;
 
@@ -32,13 +33,13 @@ public class RoundTripEncryptedFiles
     private async Task TestEncryptedFileAsync(CreatePdfParser gen, int V, int R, int keyLengthInBits)
     {
         using var asMultiBufAsync = await gen.AsMultiBufAsync();
-        using var target = asMultiBufAsync.ReadFrom(0);
+        using var target = asMultiBufAsync.ReaderFrom(0);
         await VerifyUserPasswordWorksAsync(V, R, keyLengthInBits, gen.HelpText, target);
         await ParseTargetAsync(target, PasswordType.Owner, "Owner");
     }
 
     private async Task VerifyUserPasswordWorksAsync(int V, int R, int keyLengthInBits,
-        string text, Stream target)
+        string text, IAsyncReader target)
     {
         var doc = await ParseTargetAsync(target, PasswordType.User, "User");
         var encrypt = await doc.TrailerDictionary.GetAsync<PdfDictionary>(KnownNames.Encrypt);
@@ -64,7 +65,7 @@ public class RoundTripEncryptedFiles
     }
 
     private static ValueTask<PdfLoadedLowLevelDocument> ParseTargetAsync(
-        Stream target, PasswordType passwordType, string password) =>
+        IAsyncReader target, PasswordType passwordType, string password) =>
         new PdfLowLevelReader(new ConstantPasswordSource(passwordType, password))
             .ReadFromAsync(target);
 

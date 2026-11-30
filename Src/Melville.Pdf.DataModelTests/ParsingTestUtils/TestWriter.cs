@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Buffers;
 using System.IO;
 using System.IO.Pipelines;
 using System.Threading.Tasks;
 using Melville.FileSystem;
 using Melville.Parsing.MultiplexSources;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Parsing.Streams;
 using Melville.Pdf.LowLevel.Model.Conventions;
 using Melville.Pdf.LowLevel.Model.Objects;
@@ -23,8 +25,11 @@ public class TestWriter : IDisposable
 
     public string Result()
     {
-        using var readFrom = target.ReadFrom(0);
-        return readFrom.ReadToArray().ExtendedAsciiString();
+        using var readFrom = target.ReaderFrom(0);
+        var (buffer, len) = new AsyncReaderToByteArray(readFrom, true).Read();
+        var ret = buffer.AsSpan(0, len).ExtendedAsciiString();
+        ArrayPool<byte>.Shared.Return(buffer);
+        return ret;
     }
 
     public void Dispose()
