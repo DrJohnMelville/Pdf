@@ -6,6 +6,8 @@ using Melville.Parsing.ObjectRentals;
 using Melville.Parsing.Streams;
 using Melville.Pdf.LowLevel;
 using Melville.Pdf.LowLevel.Model.Conventions;
+using Melville.StreamInterfaces;
+using Melville.StreamInterfaces.Adapters;
 
 namespace Melville.Pdf.DataModelTests.Standard.S7_5FileStructure;
 
@@ -25,7 +27,7 @@ public readonly struct MultiBufferWriter: IDisposable
         return buffer.Length;
     }
 
-    public Stream CreateReader() => buffer.ReadFrom(0);
+    public IAsyncReader CreateReader() => buffer.ReaderFrom(0);
     public void Dispose() => buffer.Dispose();
 }
 
@@ -48,7 +50,7 @@ public class S7_5_7ObjectStreamExtends
         4 0 obj (Placehoder stream) endobj
  
         """);
-        using var r2 = mbs.CreateReader();
+        using var _ = Force.Using(mbs.CreateReader(), out var r2);
         var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
         Assert.Equal("1234", (await reader.Objects[(2,0)].LoadValueAsync()).ToString());
         Assert.Equal("String", (await reader.Objects[(3,0)].LoadValueAsync()).ToString());
@@ -78,7 +80,7 @@ public class S7_5_7ObjectStreamExtends
         endstream
  
         """);
-        using var r2 = mbs.CreateReader();
+        using var _ = Force.Using(mbs.CreateReader(), out var r2);
         var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
         Assert.Equal("1234", (await reader.Objects[(2,0)].LoadValueAsync()).ToString());
 
@@ -110,7 +112,7 @@ public class S7_5_7ObjectStreamExtends
         endstream
  
         """);
-            using var r2 = mbs.CreateReader();
+            using var _ = Force.Using(mbs.CreateReader(), out var r2);
             var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
             Assert.Equal("1234", (await reader.Objects[(2, 0)].LoadValueAsync()).ToString());
             Assert.Equal("NewStr", (await reader.Objects[(3, 0)].LoadValueAsync()).ToString());

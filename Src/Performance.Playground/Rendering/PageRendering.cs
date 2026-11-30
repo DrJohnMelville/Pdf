@@ -46,7 +46,7 @@ public class PageRendering
 
     private async Task<DocumentRenderer> LoadDocumentAsync()
     {
-        var readFrom = data.ReadFrom(0);
+        var readFrom = data.ReaderFrom(0);
         return await DocumentRendererFactory.CreateRendererAsync(
             await PdfDocument.ReadAsync(readFrom), WindowsDefaultFonts.Instance);
     }

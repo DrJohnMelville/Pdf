@@ -5,6 +5,7 @@ using Melville.Parsing.MultiplexSources;
 using Melville.Pdf.LowLevel.Model.Document;
 using Melville.Pdf.LowLevel.Parsing.FileParsers;
 using Melville.Pdf.LowLevel.Parsing.ParserContext;
+using Melville.StreamInterfaces;
 
 namespace Melville.Pdf.LowLevel;
 
@@ -37,6 +38,7 @@ public readonly struct PdfLowLevelReader
         string s => ReadFromFileAsync(s),
         byte[] s => ReadFromAsync(s),
         Stream s => ReadFromAsync(s),
+        IAsyncReader r => ReadFromAsync(MultiplexSourceFactory.Create(r)),
         IMultiplexSource ims => ReadFromAsync(ims),
         _ => throw new ArgumentException("Must be string, byte array, or stream.", nameof(argument))
     };

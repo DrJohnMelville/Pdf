@@ -86,7 +86,7 @@ public class CountedMultiplexSourceTest
     [Test]
     public void ReadingStreamKeepsSourceOpen()
     {
-        var stream = sut.ReadFrom(0);
+        var stream = sut.ReaderFrom(0);
         sut.Dispose();
         sut.CleanUps.Should().Be(0);
         stream.Dispose();

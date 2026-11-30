@@ -11,6 +11,7 @@ using Melville.Parsing.ObjectRentals;
 using Melville.Parsing.Streams;
 using Melville.Pdf.DataModelTests.SpanShould;
 using Melville.Pdf.LowLevel.Model.ContentStreams;
+using Melville.StreamInterfaces;
 
 namespace Melville.Pdf.DataModelTests.MultiplexSource;
 
@@ -24,7 +25,7 @@ public class MultiBufferStreamTest
         using var writer = sut.WritingStream();
         writer.Write(numberedBuffer, 0, 256);
         var buf2 = new byte[256];
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         buf2.FillBuffer(0, 256, reader.Read);
         buf2.Should().Be(numberedBuffer.AsSpan());
     }
@@ -35,12 +36,12 @@ public class MultiBufferStreamTest
         using var sut = WritableBuffer.Create(16);
         using var writer = sut.WritingStream();
         writer.Write([1,2,3]);
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         reader.Seek(256, SeekOrigin.Begin);
         reader.Length.Should().Be(256);
         reader.Seek(0, SeekOrigin.Begin);
         var buffer = new byte[256];
-        reader.ReadExactly(buffer);
+        reader.ReadExact(buffer);
         buffer.AsSpan(0,3).Should().Be(new byte[] { 1, 2, 3 });
         // the contents of jumped over sections are undefined.
     }
@@ -53,7 +54,7 @@ public class MultiBufferStreamTest
         using var writer = sut.WritingStream();
         writer.Write(numberedBuffer, 0, 256);
         var buf2 = new byte[16];
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         buf2.FillBuffer(0, 16, reader.Read);
         buf2.AsSpan().Should().Be(numberedBuffer.AsSpan()[..16]);
         buf2.FillBuffer(0, 16, reader.Read);
@@ -67,8 +68,8 @@ public class MultiBufferStreamTest
         using var writer = sut.WritingStream();
         await writer.WriteAsync(numberedBuffer, 0, 256);
         var buf2 = new byte[256];
-        using var reader = sut.ReadFrom(0);
-        await buf2.FillBufferAsync(0, 256, reader);
+        using var reader = sut.ReaderFrom(0);
+        await reader.ReadExactAsync(buf2);
         buf2.Should().Be(numberedBuffer);
     }
     [Test]
@@ -79,8 +80,8 @@ public class MultiBufferStreamTest
         using var writer = sut.WritingStream();
         await writer.WriteAsync(numberedBuffer, 0, 256);
         var buf2 = new byte[240];
-        using var reader = ((IMultiplexSource)sut).ReadFrom(16);
-        await buf2.FillBufferAsync(0, 240, reader);
+        using var reader = ((IMultiplexSource)sut).ReaderFrom(16);
+        await reader.ReadExactAsync(buf2);
         buf2.AsSpan().Should().Be(numberedBuffer.AsSpan()[16..]);
     }
 

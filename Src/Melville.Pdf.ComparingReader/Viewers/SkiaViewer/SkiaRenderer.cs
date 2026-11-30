@@ -11,6 +11,8 @@ using Melville.Pdf.FontLibrary.Cjk;
 using Melville.Pdf.Model.Renderers.DocumentRenderers;
 using Melville.Pdf.Model.Renderers.FontRenderings.DefaultFonts;
 using Melville.Pdf.SkiaSharp;
+using Melville.StreamInterfaces.Adapters;
+using Melville.StreamInterfaces.Streams;
 
 namespace Melville.Pdf.ComparingReader.Viewers.SkiaViewer;
 
@@ -22,7 +24,8 @@ public class SkiaRenderer: MelvillePdfRenderer
         using var writer = buffer.WritingStream();
         await RenderWithSkia.ToPngStreamAsync(
             source.WithOutputWrapper(ContentStreamOperationFilter.Wrap), page, writer, -1, 4096);
-        return BitmapFrame.Create(buffer.ReadFrom(0), BitmapCreateOptions.IgnoreImageCache, BitmapCacheOption.OnLoad);
+        using var _ = Force.Using(buffer.ReaderFrom(0), out var reader);
+        return BitmapFrame.Create(reader.AsStream(), BitmapCreateOptions.IgnoreImageCache, BitmapCacheOption.OnLoad);
     }
 
     protected override IDefaultFontMapper FontSource() => SelfContainedCjkFonts.Instance;

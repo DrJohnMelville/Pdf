@@ -57,7 +57,7 @@ public class AcroFormReaderTest
         using var writer = stream.WritingStream();
         await (await frm.CreateModifiedDocumentAsync()).WriteToAsync(writer);
 
-        using var source = (stream).ReadFrom(0);
+        using var source = (stream).ReaderFrom(0);
         var f2 = await FormReaderFacade.ReadFormAsync(source);
         f2.Fields[0].Value.DecodedString().Should().Be("FooBar");
     }
@@ -71,7 +71,7 @@ public class AcroFormReaderTest
         using var writer = stream.WritingStream();
         await (await frm.CreateModifiedDocumentAsync()).WriteToAsync(writer);
 
-        using var source = stream.ReadFrom(0);
+        using var source = stream.ReaderFrom(0);
         var f2 = await FormReaderFacade.ReadFormAsync(source);
         f2.Fields[0].Value.DecodedString().Should().Be("Foo\x2013Bar");
     }

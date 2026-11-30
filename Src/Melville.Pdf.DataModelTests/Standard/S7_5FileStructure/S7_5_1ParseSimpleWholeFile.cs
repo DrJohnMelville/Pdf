@@ -11,6 +11,7 @@ using Melville.Pdf.LowLevel.Model.Document;
 using Melville.Pdf.LowLevel.Model.Objects;
 using Melville.Pdf.LowLevel.Writers.Builder;
 using Melville.Pdf.LowLevel.Writers.DocumentWriters;
+using Melville.StreamInterfaces;
 
 namespace Melville.Pdf.DataModelTests.Standard.S7_5FileStructure;
 
@@ -22,8 +23,8 @@ public class S7_5_1ParseSimpleWholeFile
         using var pipeWriter = target.WritingPipe();
         var writer = new LowLevelDocumentWriter(pipeWriter, doc);
         await writer.WriteAsync();
-        using var reader = target.ReadFrom(0);
-        return  reader.ReadToArray().ExtendedAsciiString();
+        using var reader = target.ReaderFrom(0);
+        return await reader.ReadAsStringAsync().CA();
     }
     private async Task<string> OutputTwoItemDocumentAsync(byte majorVersion = 1, byte minorVersion = 7)
     {
