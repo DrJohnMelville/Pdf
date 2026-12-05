@@ -4,18 +4,12 @@ using Melville.StreamInterfaces.ParsingBuffers;
 namespace Melville.Parsing.MultiplexSources;
 
 /// <summary>
-/// Represents a source of PDF data.  The various streams returned from this reader are threadsafe and
+/// Represents a source of PDF data.  The various IMultiplexReader instances
+/// returned from this reader are thread safe and
 /// will serialize IO operations among themselves.
 /// </summary>
 public interface IMultiplexSource : IDisposable
 {
-#warning eventually I would like to get rid of this -- but the stream filters have to come first.
-    /// <summary>
-    /// Create a multiplexed reader that begins at a given position.  The readers are threadsafe
-    /// </summary>
-    /// <param name="position"></param>
-    Stream ReadFrom(long position);
-
     /// <summary>
     /// Create a multiplexed reader that begins at a given position.  The readers are threadsafe
     /// </summary>

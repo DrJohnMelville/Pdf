@@ -78,8 +78,6 @@ internal class IndexedReaderStream :
         base.Dispose(disposing);
     }
 
-    public Stream ReadFrom(long position) => source.ReadFrom(basePosition + position);
-
     public IMultiplexReader ReaderFrom(long position) => source.ReaderFrom(basePosition + position);
 
     public IMultiplexSource OffsetFrom(uint offset) => source.OffsetFrom((uint)(basePosition + Position));

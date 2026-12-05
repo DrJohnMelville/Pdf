@@ -47,8 +47,6 @@ internal class IndexedReader(IndexedMultiplexSource inner, long _basePosition) :
         ((IHasSourceTicket)this).SourceTicket.Release(this);
     }
 
-    public Stream ReadFrom(long position) => inner.ReadFrom(basePosition + position);
-
     public IMultiplexReader ReaderFrom(long position) => inner.ReaderFrom(basePosition + position);
 
     public IMultiplexSource OffsetFrom(uint offset) => inner.OffsetFrom((uint)(basePosition + Position));

@@ -154,12 +154,6 @@ internal abstract class LinkedList: CountedMultiplexSource
 
     public override long Length => endPosition.GlobalPosition;
 
-    protected override Stream ReadFromOverride(long position)
-    {
-        var ret = new MultiBufferStream(this, false);
-        if (position > 0) ret.Seek(position, SeekOrigin.Begin);
-        return ret;
-    }
     protected override IMultiplexReader ReaderFromOverride(long position)
     {
         var ret = new LinkedListIStream.LinkedListReader(this);

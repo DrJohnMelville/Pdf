@@ -89,8 +89,6 @@ internal class MultiBufferStream : ReadWriteStreamBase, IMultiplexSource, IHasSo
 
     #region Implement IMultiplexSource so that unit tests go faster, but not a real part of the class
 
-    Stream IMultiplexSource.ReadFrom(long position) => data.ReadFrom(position);
-
     IMultiplexReader IMultiplexSource.ReaderFrom(long position) => data.ReaderFrom(position);
 
     IMultiplexSource IMultiplexSource.OffsetFrom(uint offset) => data.OffsetFrom(offset);

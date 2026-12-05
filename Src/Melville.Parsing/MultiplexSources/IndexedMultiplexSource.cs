@@ -2,11 +2,6 @@
 
 internal abstract class IndexedMultiplexSource : CountedMultiplexSource
 {
-    protected override Stream ReadFromOverride(long position) =>
-        IndexedMultiplexSourceWithData.TryCreateFrom(this, out var withData) ?
-        new IndexedReaderStreamWithBuffer(withData, position) :
-    new IndexedReaderStream(this, position);
-
     protected override IMultiplexReader ReaderFromOverride(long position) =>
         IndexedMultiplexSourceWithData.TryCreateFrom(this, out var withData) ?
         new IIndexedReaderWithBuffer(withData, position) :

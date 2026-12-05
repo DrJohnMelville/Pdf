@@ -49,20 +49,9 @@ internal abstract partial class CountedMultiplexSource : IMultiplexSource, ICoun
 
     ~CountedMultiplexSource() => counter.FinalizeOccurred(this);
 
-    private bool ShouldStayOpen()
-    {
-        return state == CountedSourceState.Open || pendingReaders > 0;
-    }
+    private bool ShouldStayOpen() => state == CountedSourceState.Open || pendingReaders > 0;
 
-    public Stream ReadFrom(long position)
-    {
-        return counter.IssueTicket(this, ReadFromOverride(position));
-    }
-
-    public IMultiplexReader ReaderFrom(long position)
-    {
-        return counter.IssueTicket(this, ReaderFromOverride(position));
-    }
+    public IMultiplexReader ReaderFrom(long position) => counter.IssueTicket(this, ReaderFromOverride(position));
 
     public void TryRelease(IHasSourceTicket item) => counter.CancelTicket(this, item);
 
@@ -71,7 +60,6 @@ internal abstract partial class CountedMultiplexSource : IMultiplexSource, ICoun
 
     public abstract long Length { get; }
 
-    protected abstract Stream ReadFromOverride(long position);
     protected abstract IMultiplexReader ReaderFromOverride(long position);
 
     protected abstract void CleanUp();

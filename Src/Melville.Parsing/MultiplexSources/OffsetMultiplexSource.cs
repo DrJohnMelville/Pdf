@@ -20,9 +20,6 @@ public partial class OffsetMultiplexSource : IMultiplexSource
     /// <inheritdoc />
     public void Dispose() { }
 
-    /// <inheritdoc />
-    public Stream ReadFrom(long position) => inner.ReadFrom(position + offset);
-
     /// <inheritdoc/>
     public IMultiplexReader ReaderFrom(long position) => inner.ReaderFrom(position + offset);
     

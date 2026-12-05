@@ -17,9 +17,6 @@ internal partial class ConcreteCountedMultiplexSource : CountedMultiplexSource
 
     public override long Length => throw new System.NotSupportedException();
 
-    protected override Stream ReadFromOverride(long position) =>
-        new Wrapper(false,false, false);
-
     protected override IMultiplexReader ReaderFromOverride(long position) =>
         new ReaderWrapper();
 
@@ -47,18 +44,6 @@ internal partial class ConcreteCountedMultiplexSource : CountedMultiplexSource
             return 0;
         }
         public void Dispose() => ((IHasSourceTicket)this).SourceTicket.Release(this);
-    }
-
-    [FromConstructor]
-    private partial class Wrapper : DefaultBaseStream, IHasSourceTicket
-    {
-        CountedSourceTicket IHasSourceTicket.SourceTicket { get; set; }
-
-        protected override void Dispose(bool disposing)
-        {
-            ((IHasSourceTicket)this).SourceTicket.Release(this);
-            base.Dispose(disposing);
-        }
     }
 }
 
