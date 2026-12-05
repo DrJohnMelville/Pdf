@@ -60,7 +60,7 @@ public static class ContentStreamWritingImpl
         using var pipe = streamData.WritingPipe();
         await creator(new ContentStreamWriter(pipe)).CA();
         await pipe.FlushAsync().CA();
-        using var source = streamData.ReadFrom(0);
+        using var source = streamData.ReaderFrom(0);
         pc.AddToContentStream(dict, source);
     }
 }

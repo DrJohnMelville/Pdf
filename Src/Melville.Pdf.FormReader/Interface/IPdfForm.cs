@@ -6,7 +6,7 @@ namespace Melville.Pdf.FormReader.Interface;
 /// <summary>
 /// This interface represents a fillable pdf form.
 /// </summary>
-public interface IPdfForm
+public interface IPdfForm: IDisposable
 {
     /// <summary>
     /// A list of fields in the form.
@@ -29,4 +29,8 @@ internal partial class EmptyPdfForm: IPdfForm
     /// <inheritdoc />
     public ValueTask<PdfLowLevelDocument> CreateModifiedDocumentAsync() =>
         ValueTask.FromResult(document);
+
+    public void Dispose()
+    {
+    }
 }

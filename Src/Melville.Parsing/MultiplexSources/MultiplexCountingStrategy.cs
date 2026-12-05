@@ -67,7 +67,7 @@ internal abstract partial class CountedMultiplexSource
     private class HeavyDebugCountingStrategy():ProductionCountingStrategy
     {
         private readonly ConcurrentDictionary<object, CreationInfo> readers = new();
-        private CreationInfo creationStack = new();
+        private readonly CreationInfo creationStack = new("<no ticket>");
 
         public override T IssueTicket<T>(CountedMultiplexSource parent, T rawItem)
         {

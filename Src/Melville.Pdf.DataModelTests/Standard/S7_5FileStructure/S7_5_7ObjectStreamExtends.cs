@@ -51,7 +51,7 @@ public class S7_5_7ObjectStreamExtends
  
         """);
         using var _ = Force.Using(mbs.CreateReader(), out var r2);
-        var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
+        using var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
         Assert.Equal("1234", (await reader.Objects[(2,0)].LoadValueAsync()).ToString());
         Assert.Equal("String", (await reader.Objects[(3,0)].LoadValueAsync()).ToString());
     }
@@ -81,7 +81,7 @@ public class S7_5_7ObjectStreamExtends
  
         """);
         using var _ = Force.Using(mbs.CreateReader(), out var r2);
-        var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
+        using var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
         Assert.Equal("1234", (await reader.Objects[(2,0)].LoadValueAsync()).ToString());
 
         Assert.Equal("String", (await reader.Objects[(3,0)].LoadValueAsync()).ToString());
@@ -113,7 +113,7 @@ public class S7_5_7ObjectStreamExtends
  
         """);
             using var _ = Force.Using(mbs.CreateReader(), out var r2);
-            var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
+            using var reader = await new PdfLowLevelReader().ReadFromAsync(r2);
             Assert.Equal("1234", (await reader.Objects[(2, 0)].LoadValueAsync()).ToString());
             Assert.Equal("NewStr", (await reader.Objects[(3, 0)].LoadValueAsync()).ToString());
         }

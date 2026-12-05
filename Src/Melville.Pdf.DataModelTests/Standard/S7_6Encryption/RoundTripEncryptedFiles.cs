@@ -36,13 +36,13 @@ public class RoundTripEncryptedFiles
         using var asMultiBufAsync = await gen.AsMultiBufAsync();
         using var target = asMultiBufAsync.ReaderFrom(0);
         await VerifyUserPasswordWorksAsync(V, R, keyLengthInBits, gen.HelpText, target);
-        await ParseTargetAsync(target, PasswordType.Owner, "Owner");
+        using var _=await ParseTargetAsync(target, PasswordType.Owner, "Owner");
     }
 
     private async Task VerifyUserPasswordWorksAsync(int V, int R, int keyLengthInBits,
         string text, IAsyncReader target)
     {
-        var doc = await ParseTargetAsync(target, PasswordType.User, "User");
+        using var doc = await ParseTargetAsync(target, PasswordType.User, "User");
         var encrypt = await doc.TrailerDictionary.GetAsync<PdfDictionary>(KnownNames.Encrypt);
         await VerifyNumberAsync(encrypt, KnownNames.V, V);
         await VerifyNumberAsync(encrypt, KnownNames.R, R);

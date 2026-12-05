@@ -70,4 +70,6 @@ internal partial class AcroPdfForm : IPdfForm
                 .AsStream(mbs.ReaderFrom(0))
             );
     }
+
+    public void Dispose() => (document as IDisposable)?.Dispose();
 }
