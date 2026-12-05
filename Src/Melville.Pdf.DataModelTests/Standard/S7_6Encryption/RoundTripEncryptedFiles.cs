@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Melville.Parsing.ObjectRentals;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Parsing.Streams;
 using Melville.Pdf.LowLevel;
 using Melville.Pdf.LowLevel.Encryption.EncryptionKeyAlgorithms;

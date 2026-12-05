@@ -2,7 +2,7 @@
 using System.Threading.Tasks;
 using Melville.FileSystem;
 using Melville.INPC;
-using Melville.Parsing.ObjectRentals;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Pdf.DataModelTests.Standard.S8_4GraphicState;
 using Melville.Pdf.LowLevel.Model.ContentStreams;
 using Melville.Pdf.LowLevel.Model.Conventions;
@@ -15,6 +15,7 @@ public partial class ParseInlineImage : ParserTest
 
     private partial class DoImpl : MockBase, IContentStreamOperations
     {
+
         [DelegateTo] private IContentStreamOperations fake = null!;
         private Func<PdfStream, ValueTask> verify;
 

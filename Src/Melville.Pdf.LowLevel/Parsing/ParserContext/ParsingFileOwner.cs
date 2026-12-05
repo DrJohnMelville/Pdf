@@ -42,9 +42,6 @@ internal sealed partial class ParsingFileOwner : IDisposable
         return ret;
     }
 
-    public Stream SubsetStream(long position, long length) =>
-        new RentedStream(source.ReadFrom(AdjustOffsetForPreHeaderBytes(position)), length);
-
 
     public IObjectCryptContext CryptContextForObject(int objectNumber, int generation) =>
         documentCryptContext.ContextForObject(objectNumber, generation);

@@ -1,18 +1,14 @@
-﻿using Melville.FileSystem.BlockFile.ByteSinks;
-using Melville.Parsing.ReaderExtensions;
-using Melville.Pdf.LowLevel.Filters.JpxDecodeFilters;
-using Melville.StreamInterfaces;
+﻿using Melville.StreamInterfaces;
 using Melville.StreamInterfaces.ParsingBuffers;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace Melville.Pdf.DataModelTests;
+namespace Melville.Parsing.ReaderExtensions;
 
 public static class ReaderTextExtensions
 {
-    extension(IAsyncReader reader) 
+    extension(IAsyncReader reader)
     {
         public async ValueTask<string> ReadAsStringAsync()
         {
@@ -25,6 +21,6 @@ public static class ReaderTextExtensions
         {
             var (ary, len) = await new AsyncReaderToByteArray(reader, false).ReadAsync();
             return ary;
-        } 
+        }
     }
 }

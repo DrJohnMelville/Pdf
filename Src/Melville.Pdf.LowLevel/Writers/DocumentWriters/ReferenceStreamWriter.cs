@@ -49,7 +49,7 @@ internal readonly struct ReferenceStreamWriter
         using var writingStream = data.WritingStream();
         await GenerateXrefStreamAsync(writingStream).CA();
 
-        using var finalData = data.ReadFrom(0);
+        using var finalData = data.ReaderFrom(0);
         var ret = new DictionaryBuilder()
             .WithMultiItem(document.TrailerDictionary.RawItems
                 .Where(i => !i.Key.Equals(KnownNames.Size))

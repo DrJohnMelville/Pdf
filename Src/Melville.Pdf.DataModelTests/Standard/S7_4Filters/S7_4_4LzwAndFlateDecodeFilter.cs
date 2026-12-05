@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Melville.FileSystem;
 using Melville.INPC;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Pdf.DataModelTests.StreamUtilities;
 using Melville.Pdf.LowLevel.Filters.FilterProcessing;
 using Melville.Pdf.LowLevel.Model.Conventions;

@@ -1,4 +1,5 @@
 ﻿using Melville.Parsing.MultiplexSources;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Parsing.Streams;
 using Melville.Pdf.FontLibrary;
 using Melville.Pdf.Model;
@@ -32,9 +33,11 @@ public static class CreatePdfParserOperations
         return target;
     }
 
-    public static async ValueTask<string> AsStringAsync(this CreatePdfParser source) =>
-        await new StreamReader((await source.AsMultiBufAsync()).ReadFrom(0))
-            .ReadToEndAsync();
+    public static async ValueTask<string> AsStringAsync(this CreatePdfParser source)
+    {
+        using var reader = (await source.AsMultiBufAsync()).ReaderFrom(0);
+        return await reader.ReadAsStringAsync();
+    }
 
     public static async ValueTask<DocumentRenderer> AsDocumentRendererAsync(
         this CreatePdfParser source, IDefaultFontMapper? fonts = null) =>

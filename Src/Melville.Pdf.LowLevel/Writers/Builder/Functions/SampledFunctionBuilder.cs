@@ -11,6 +11,7 @@ using Melville.Pdf.LowLevel.Model.Conventions;
 using Melville.Pdf.LowLevel.Model.Objects;
 using Melville.Pdf.LowLevel.Model.Wrappers.Functions;
 using Melville.StreamInterfaces;
+using Melville.StreamInterfaces.Adapters;
 
 namespace Melville.Pdf.LowLevel.Writers.Builder.Functions;
 
@@ -152,14 +153,14 @@ public readonly struct SampledFunctionBuilder
         return outputs.All(i => i.DecodeTrivial());
     }
 
-    private async ValueTask<Stream> SamplesStreamAsync()
+    private async ValueTask<IAsyncReader> SamplesStreamAsync()
     {
         using var ret = WritableBuffer.Create();
         using var writingStream = ret.WritingStream();
         var bitWriter = new BitStreamWriter(writingStream, bitsPerSample);
         WriteSamplesToWriter(bitWriter);
         await bitWriter.FinishAsync().CA();
-        return ret.ReadFrom(0);
+        return ret.ReaderFrom(0);
     }
 
     private void WriteSamplesToWriter(in BitStreamWriter bitWriter) => 
@@ -213,7 +214,7 @@ public readonly struct SampledFunctionBuilder
     /// <returns>The resulting function, as a PDF stream</returns>
     public async ValueTask<PdfStream> CreateSampledFunctionAsync(DictionaryBuilder members)
     {
-        using var samples = await SamplesStreamAsync().CA();
+        using var _ = Force.Using(await SamplesStreamAsync().CA(), out var samples);
         return DictionaryEntries(members).AsStream(samples);
     }
 }

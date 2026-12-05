@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Melville.FileSystem;
 
 using Melville.Parsing.ObjectRentals;
+using Melville.Parsing.ReaderExtensions;
 using Melville.Pdf.DataModelTests.ParsingTestUtils;
 using Melville.Pdf.LowLevel.Model.Conventions;
 using Melville.Pdf.LowLevel.Model.Objects;
