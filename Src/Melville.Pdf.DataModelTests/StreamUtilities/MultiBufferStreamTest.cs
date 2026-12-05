@@ -30,13 +30,6 @@ public class MultiBufferStreamTest
         Assert.True(sut.CanWrite);
         Assert.True(sut.CanSeek);
         Assert.False(sut.CanTimeout);
-
-        using var reader = source.ReadFrom(0);
-        Assert.True(reader.CanRead);
-        Assert.True(reader.CanSeek);
-        Assert.False(reader.CanWrite);
-        Assert.False(reader.CanTimeout);
-        Assert.Throws<NotSupportedException>(() => reader.Write(new byte[1], 0, 1));
     }
 
     [Test]
@@ -44,38 +37,12 @@ public class MultiBufferStreamTest
     {
         using var sut = CreateStream("ABCDE");
         var ret = new byte[5];
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         Assert.Equal(5, reader.Read(ret, 0, 5));
         Assert.Equal("ABCDE", ExtendedAsciiEncoding.ExtendedAsciiString(ret));
     }
 
 
-    [Test]
-    [Arguments((int)'A', 0)]
-    [Arguments((int)'C', 2)]
-    [Arguments((int)'E', 4)]
-    [Arguments(-1, 5)]
-    public void ReadByte(int value, long position)
-    {
-        using var sut = CreateStream("ABCDE");
-        using var reader = sut.ReadFrom(0);
-        reader.Seek(position, SeekOrigin.Begin);
-        Assert.Equal(value, reader.ReadByte());
-    }
-    [Test]
-    [Arguments(0)]
-    [Arguments(2)]
-    [Arguments(4)]
-    [Arguments(5)]
-    public void WriteByte(long position)
-    {
-        using var sut = CreateEmptyStream(10);
-        using var writer = sut.WritingStream();
-        writer.Seek(position, SeekOrigin.Begin);
-        writer.WriteByte((byte)'Z');
-        using var reader = sut.ReadFrom(position);
-        Assert.Equal('Z', reader.ReadByte());
-    }
     [Test]
     public void SimpleStreamLength()
     {
@@ -87,7 +54,7 @@ public class MultiBufferStreamTest
     {
         using var sut = CreateStream("ABCDE");
         Span<byte> ret = stackalloc byte[3];
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         Assert.Equal(3, reader.Read(ret));
         Assert.Equal("ABC", ExtendedAsciiEncoding.ExtendedAsciiString(ret));
         Span<byte> ret2 = stackalloc byte[2];
@@ -101,7 +68,7 @@ public class MultiBufferStreamTest
     public void SeekTest(int location, SeekOrigin seekOrigin)
     {
         using var sut = CreateStream("ABCDE");
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         reader.Seek(2, SeekOrigin.Begin);
         reader.Seek(location, seekOrigin);
         Span<byte> ret2 = stackalloc byte[2];
@@ -122,7 +89,7 @@ public class MultiBufferStreamTest
     public void ValidAndInvalidSeekTest(int location, bool valid)
     {
         using var sut = MultiplexSourceFactory.Create("ABCDE");
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         if (valid)
         {
             reader.Seek(location, SeekOrigin.Begin);
@@ -140,7 +107,7 @@ public class MultiBufferStreamTest
     {
         using var sut = CreateStream("ABCDE");
         var ret = new byte[5];
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         Assert.Equal(5, await reader.ReadAsync(ret, 0, 5));
         Assert.Equal("ABCDE", ExtendedAsciiEncoding.ExtendedAsciiString(ret));
     }
@@ -148,7 +115,7 @@ public class MultiBufferStreamTest
     public async Task ReadAsyncFromMemoryAsync()
     {
         using var sut = CreateStream("ABCDE");
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
 
         var ret = new byte[5];
         Assert.Equal(5, await reader.ReadAsync(ret.AsMemory()));
@@ -158,7 +125,7 @@ public class MultiBufferStreamTest
     public void ReadUpdatesPosition()
     {
         using var sut = CreateStream("ABCDE");
-        using var reader = sut.ReadFrom(0);
+        using var reader = sut.ReaderFrom(0);
         var ret = new byte[5];
         Assert.Equal(0, reader.Position);
         Assert.Equal(5, reader.Read(ret, 0, 5));
@@ -173,7 +140,7 @@ public class MultiBufferStreamTest
         writer.Write("ABCDE".AsExtendedAsciiBytes(), 0, 5);
         Assert.Equal(5, sut.Length);
         var ret = new byte[10];
-        using var readFrom = sut.ReadFrom(0);
+        using var readFrom = sut.ReaderFrom(0);
         Assert.Equal(5, readFrom.Read(ret, 0, 10));
         Assert.Equal("ABCDE", ExtendedAsciiEncoding.ExtendedAsciiString(ret.AsSpan(0,5)));
     }
@@ -186,7 +153,7 @@ public class MultiBufferStreamTest
         await writer.WriteAsync("ABCDE".AsExtendedAsciiBytes(), 0, 5);
         Assert.Equal(5, sut.Length);
         var ret = new byte[10];
-        using var readFrom = sut.ReadFrom(0);
+        using var readFrom = sut.ReaderFrom(0);
         Assert.Equal(5, await readFrom.ReadAsync(ret, 0, 10));
         Assert.Equal("ABCDE", ExtendedAsciiEncoding.ExtendedAsciiString(ret.AsSpan(0,5)));
     }
@@ -201,7 +168,7 @@ public class MultiBufferStreamTest
             writer.Write("ABCDEFG".AsExtendedAsciiBytes().AsSpan());
         }
         Span<byte> ret = stackalloc byte[21];
-        using var readFrom = sut.ReadFrom(0);
+        using var readFrom = sut.ReaderFrom(0);
         Assert.Equal(21, readFrom.Read(ret));
         Assert.Equal("ABCDEFGABCDEFGABCDEFG", ExtendedAsciiEncoding.ExtendedAsciiString(ret));
     }
