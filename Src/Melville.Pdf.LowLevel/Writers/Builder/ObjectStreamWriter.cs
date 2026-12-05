@@ -71,6 +71,6 @@ internal readonly struct ObjectStreamWriter
             objects.Dispose();
         }
     }
-    private Stream[] FinalStreamContent() => [refs.ReadFrom(0), objects.ReadFrom(0)];
+    private ISyncReader[] FinalStreamContent() => [refs.ReaderFrom(0), objects.ReaderFrom(0)];
 }
 

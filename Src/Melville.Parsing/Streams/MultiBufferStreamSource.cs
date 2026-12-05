@@ -41,7 +41,37 @@ public readonly struct MultiBufferStreamSource : IUnion
     /// <param name="value">The value to store</param>
     public MultiBufferStreamSource(IAsyncReader reader) : this(
         new AsyncReaderToByteArray(reader, false).Read().Item1)
+    {
+        (reader as IDisposable)?.Dispose();
+    }
+
+    public MultiBufferStreamSource(ISyncReader[] reader) : this(new MultiReader(reader))
     { }
+
+
+    class MultiReader(ISyncReader[] readers) : ISyncReader, IAsyncReader, IDisposable
+    {
+        private int currentIndex = 0;
+
+        public void Dispose()
+        {
+            foreach (var item in readers)
+            {
+                (item as IDisposable)?.Dispose();
+            }
+        }
+
+        public int Read(Span<byte> buffer)
+        {
+            int read = 0;
+            while(currentIndex < readers.Length &&
+                (read =readers[currentIndex].Read(buffer)) == 0) currentIndex++;
+            return read;
+        }
+
+        public ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellation = default) =>
+            new(Read(buffer.Span));
+    }
 
     /// <summary>
     /// Implicitly convert a value to byte[] and store
