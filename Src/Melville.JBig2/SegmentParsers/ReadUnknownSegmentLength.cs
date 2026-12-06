@@ -21,7 +21,6 @@ internal readonly struct ReadUnknownSegmentLength(ParsingBuffer reader)
 
     public async ValueTask<ReadOnlyMemory<byte>> ReadSegmentAsync()
     {
-#warning need to handle inconsistentSegmentLengths
         await reader.EnsureBytesAsync(regionHeaderLength);
         var endPoint = await FindEndPositionAsync(IsMMRSegment());
         var memory = await reader.TakeBytesAsync(endPoint).CA();

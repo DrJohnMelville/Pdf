@@ -17,9 +17,17 @@ public readonly struct MultiBufferStreamSource : IUnion
 {
     private readonly byte[] value;
 
+    ///<inheritdoc/>
     public object? Value => throw new NotImplementedException();
 
+    /// <summary>
+    /// Get the buffer data as a ReadOnlyMemory&lt;byte&gt;
+    /// </summary>
     public ReadOnlyMemory<byte> AsMemory() => value;
+
+    /// <summary>
+    /// Get the data as a byte array.
+    /// </summary>
     public byte[] Buffer => value;
 
     /// <summary>
@@ -36,15 +44,19 @@ public readonly struct MultiBufferStreamSource : IUnion
     { }
 
     /// <summary>
-    /// Implicitly convert a value tp byte[] and store
+    /// Implicitly convert a value to byte[] and store
     /// </summary>
-    /// <param name="value">The value to store</param>
+    /// <param name="reader">The value to store</param>
     public MultiBufferStreamSource(IAsyncReader reader) : this(
         new AsyncReaderToByteArray(reader, false).Read().Item1)
     {
         (reader as IDisposable)?.Dispose();
     }
 
+    /// <summary>
+    /// Implicitly convert a value to byte[] and store
+    /// </summary>
+    /// <param name="reader">The value to store</param>
     public MultiBufferStreamSource(ISyncReader[] reader) : this(new MultiReader(reader))
     { }
 
@@ -76,14 +88,14 @@ public readonly struct MultiBufferStreamSource : IUnion
     /// <summary>
     /// Implicitly convert a value to byte[] and store
     /// </summary>
-    /// <param name="value">The value to store</param>
+    /// <param name="reader">The value to store</param>
     public MultiBufferStreamSource(Stream reader) : this(
         AsMemoryStream(reader).ToArray())
     { }
     /// <summary>
     /// Implicitly convert a value to byte[] and store
     /// </summary>
-    /// <param name="value">The value to store</param>
+    /// <param name="reader">The value to store</param>
     public MultiBufferStreamSource(params Span<Stream> reader) : this(
         AsMemoryStream(reader).ToArray())
     { 

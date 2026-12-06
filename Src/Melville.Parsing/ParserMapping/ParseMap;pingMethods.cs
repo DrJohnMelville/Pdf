@@ -129,6 +129,11 @@ public static partial class ParseMappingMethods
     public static void AddParseMapAlias(this IMultiplexSource s, object alias) =>
         ParseMapRegistry.FindMap(s)?.AddAlias(alias);
 
+    /// <summary>
+    /// Add another alias to the parsemap.
+    /// </summary>
+    /// <param name="s">An existing alias to the parsemap.</param>
+    /// <param name="alias">The new alias to be added</param>
     [Conditional("DEBUG")]
     public static void AddParseMapAlias(this IAsyncReader s, object alias) =>
         ParseMapRegistry.FindMap(s)?.AddAlias(alias);

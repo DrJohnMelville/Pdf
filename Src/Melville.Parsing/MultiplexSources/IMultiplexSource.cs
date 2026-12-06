@@ -43,6 +43,9 @@ public interface IMultiplexSource : IDisposable
     IMultiplexSource OffsetFrom(uint offset);
 }
 
+/// <summary>
+/// This is a composite interface for the readers returned from an IMultiplex source.
+/// </summary>
 public interface IMultiplexReader: IAsyncReader, ISyncReader, ISeekableStream, IStreamPosition, IStreamLength, IDisposable
 {
 

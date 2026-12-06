@@ -78,8 +78,10 @@ internal class IndexedReaderStream :
         base.Dispose(disposing);
     }
 
-    public IMultiplexReader ReaderFrom(long position) => source.ReaderFrom(basePosition + position);
+    public IMultiplexReader ReaderFrom(long position) => source?.ReaderFrom(basePosition + position) ??
+        throw new ObjectDisposedException("IndexedReaderStream has been disposed.");
 
-    public IMultiplexSource OffsetFrom(uint offset) => source.OffsetFrom((uint)(basePosition + Position));
+    public IMultiplexSource OffsetFrom(uint offset) => source?.OffsetFrom((uint)(basePosition + Position)) ??
+        throw new ObjectDisposedException("IndexedReaderStream has been disposed.");
 
 }

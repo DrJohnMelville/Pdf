@@ -44,6 +44,9 @@ internal sealed class ReaderToMultiplexedSource(MultiplexedReaderSource source) 
     }
 }
 
+/// <summary>
+/// Intersdection type that is source data for the ReaderToMultiplexedSouorce
+/// </summary>
 [IntersectionType]
 public readonly partial struct MultiplexedReaderSource: 
     IAsyncReader, ISyncReader, ISeekableStream, IStreamLength { }

@@ -31,6 +31,11 @@ public static class MultiplexSourceFactory
 
         };
 
+    /// <summary>
+    /// Create a Multiplex Source from an IAsyncReader, using special cases if available.
+    /// </summary>
+    /// <param name="source">The source of the data to be accessed</param>
+    /// <returns>An IMultiplexSource allowing multiple threadsafe access to the source.</returns>
     public static IMultiplexSource Create(IAsyncReader source) =>
         source switch
         {

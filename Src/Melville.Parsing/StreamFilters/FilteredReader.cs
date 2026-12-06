@@ -16,7 +16,6 @@ public class FilteredReader(IAsyncReader inner, IStreamFilterDefinition filter) 
     bool isDone = false;
 
     ///<inheritdoc/>
-
     public async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellation = default)
     {
         int bytesRead = 0;
@@ -25,6 +24,7 @@ public class FilteredReader(IAsyncReader inner, IStreamFilterDefinition filter) 
         return bytesRead;
     }
 
+    ///<inheritdoc/>
     public int Read(Span<byte> buffer)
     {
         int bytesRead = 0;
