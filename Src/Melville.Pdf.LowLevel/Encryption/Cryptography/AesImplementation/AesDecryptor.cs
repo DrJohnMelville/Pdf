@@ -18,10 +18,11 @@ internal class AesDecryptor: ICipherOperations
     public Span<byte> CryptSpan(Span<byte> input)
     {
         var blockSizeInBytes = encryptor.BlockSize / 8;
-        var ret = new byte[input.Length - blockSizeInBytes];
-        var len =encryptor.DecryptCbc(input[blockSizeInBytes..], input[..blockSizeInBytes],
-            ret);
-        return ret.AsSpan(0, len);
+//        Span<byte> ret = stackalloc byte[input.Length - blockSizeInBytes];
+        var len =
+            encryptor.DecryptCbc(input[blockSizeInBytes..], input[..blockSizeInBytes],
+            input[blockSizeInBytes..]);
+        return input.Slice(blockSizeInBytes, len);
     }
 
     public IPdfStreamReader CryptStream(IPdfStreamReader input) => 

@@ -11,7 +11,6 @@ internal interface IGlyphSubroutineExecutor: IFontDictExecutorSelector, IDisposa
     ValueTask CallAsync(int subroutine, ICffInstructionExecutor executor);
 }
 
-#warning need to track down disposal of this class
 internal partial class GlyphSubroutineExecutor : IGlyphSubroutineExecutor
 {
     [FromConstructor] private readonly CffIndex subroutines;

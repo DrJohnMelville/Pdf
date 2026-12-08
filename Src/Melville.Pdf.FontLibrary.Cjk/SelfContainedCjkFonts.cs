@@ -35,10 +35,17 @@ public class SelfContainedCjkFonts(IDefaultFontMapper latinFonts): IDefaultFontM
         return await latinFonts.FontReferenceForAsync(font);
     }
 
-    private ValueTask<DefaultFontReference> SystemFontAsync(string fileName, int ordering) =>
-        new(new DefaultFontReference(
-            FontStream(fileName).AsSeekableStreamReader() ??
-            throw new InvalidOperationException("Cannot find font resource: " + fileName), ordering));
+    private ValueTask<DefaultFontReference> SystemFontAsync(string fileName, int ordering)
+    {
+        Stream? stream = FontStream(fileName);
+        if (stream is null)
+        {
+            throw new InvalidOperationException("Cannot find font resource: " + fileName);
+        }
+        return new(new DefaultFontReference(
+                    stream.AsSeekableStreamReader() ??
+                    throw new InvalidOperationException("Cannot find font resource: " + fileName), ordering));
+    }
 
     private Stream? FontStream(string fileName) =>
         GetType().Assembly.GetManifestResourceStream("Melville.Pdf.FontLibrary.Cjk." + fileName);

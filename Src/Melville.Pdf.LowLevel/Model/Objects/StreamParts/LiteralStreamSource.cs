@@ -23,13 +23,13 @@ internal class LiteralStreamSource(MultiBufferStreamSource source, StreamFormat 
         encryptedStream;
 }
 
-#warning this needs to implement the interfact for bitmap to grab the bits directly
 /// <summary>
 /// This is a memory reader that fits into the IPdfStreamReader type
 /// </summary>
 /// <param name="source">The data to stream from the reader.</param>
 public class PdfMemoryReader(ReadOnlyMemory<byte> source) : MemoryReader(source), IPdfStreamReader
 {
+    /// <inheritdoc/>
     public void Dispose()
     {
         // we do not have and disposal, we just need to implement the interface
