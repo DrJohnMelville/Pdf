@@ -7,7 +7,7 @@ namespace Melville.Pdf.DataModelTests.ICC;
 
 public class MultiProcessCurveSetTest
 {
-    public SpanParsingBuffer FloatToBytes(params float[] values)
+    SpanParsingBuffer FloatToBytes(params float[] values)
     {
         var ret = new byte[values.Length * 4];
         for (int i = 0; i < values.Length; i++)

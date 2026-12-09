@@ -1,4 +1,5 @@
 ﻿using CoreJ2K;
+using CoreJ2K.Util;
 using Melville.Hacks;
 using Melville.Parsing.ReaderExtensions;
 using Melville.Pdf.LowLevel.Model.Objects;
@@ -46,7 +47,7 @@ internal class JpxToPdfAdapter : ICodecDefinition
             // J2kImage special cases FromStream to extract the buffer out of a MemoryStream
             var independentImage = J2kImage.FromStream(new MemoryStream(bytes, 0, length, false, true));
 
-            await TryReportColorComponents(context, independentImage);
+            await TryReportColorComponentsAsync(context, independentImage);
 
             ArrayPool<byte>.Shared.Return(bytes);
 
@@ -63,8 +64,8 @@ internal class JpxToPdfAdapter : ICodecDefinition
         }
     }
 
-    private static async ValueTask 
-        TryReportColorComponents(object? context, CoreJ2K.Util.InterleavedImage independentImage)
+    private static async ValueTask TryReportColorComponentsAsync(
+        object? context, InterleavedImage independentImage)
     {
         if (context is IReportColorComponents colorSpace)
         {

@@ -31,7 +31,7 @@ public class PartParserTest
     public async Task ParseHeaderAsync(byte major, byte minor)
     {
         using var model =  await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf(major, minor).AsMultiplexSource(),waitingService.Object);
+            await MinimalPdfParser.MinimalPdf(major, minor).AsMultiplexSourceAsync(),waitingService.Object);
         Assert.Equal($"PDF-{major}.{minor}", model.Root[0].Title);
     }
 
@@ -39,7 +39,7 @@ public class PartParserTest
     public async Task ParseFinalDictionaryAsync()
     {
         using var model = await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf().AsMultiplexSource(),
+            await MinimalPdfParser.MinimalPdf().AsMultiplexSourceAsync(),
             waitingService.Object);
         var trailerNode = model.Root.Last();
         Assert.Equal("Trailer: Dictionary", trailerNode.Title);
@@ -52,7 +52,7 @@ public class PartParserTest
     public async Task ReportWaitingTimeAsync()
     {
         using var model = await sut.ParseAsync(
-            await MinimalPdfParser.MinimalPdf().AsMultiplexSource(),
+            await MinimalPdfParser.MinimalPdf().AsMultiplexSourceAsync(),
             waitingService.Object);
         waitingService.Verify(i=>i.WaitBlock("Loading File", 4, false), Times.Once);
         waitingService.Verify(i=>i.MakeProgress(It.IsAny<string?>()), Times.Exactly(4));

@@ -12,7 +12,7 @@ public partial class CmapToCodeTest
     private static readonly ParsedCMaps maps = new ParsedCMaps();
 
     [Before(HookType.Class)]
-    public static ValueTask InitializeMaps() => maps.InitializeAsync();
+    public static ValueTask InitializeMapsAsync() => maps.InitializeAsync();
 
     [Test]
     [Arguments(0, "10", "0000" , 1)]

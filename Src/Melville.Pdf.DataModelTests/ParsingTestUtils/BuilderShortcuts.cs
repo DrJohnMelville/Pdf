@@ -45,7 +45,7 @@ public static class BuilderShortcuts
 
     public static async Task<IFile> AsFileAsync(this PdfLowLevelDocument creator) =>
         new MemoryFile("S:\\d.pdf", await creator.AsBytesAsync());
-    public static async Task<IMultiplexSource> AsMultiplexSource(this PdfLowLevelDocument creator) =>
+    public static async Task<IMultiplexSource> AsMultiplexSourceAsync(this PdfLowLevelDocument creator) =>
         new MemoryMultiplexer( await creator.AsBytesAsync());
 
     public static async Task<String> AsStringAsync(this PdfLowLevelDocument creator) =>

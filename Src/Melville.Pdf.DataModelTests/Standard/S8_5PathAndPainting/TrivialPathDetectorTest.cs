@@ -1,4 +1,5 @@
-﻿using System.Security.Principal;
+﻿using System;
+using System.Security.Principal;
 using Melville.Pdf.DataModelTests.Standard.S8_4GraphicState;
 using Melville.Pdf.LowLevel.Model.ContentStreams;
 using Melville.Pdf.Model.Renderers;
@@ -7,7 +8,7 @@ using Moq;
 
 namespace Melville.Pdf.DataModelTests.Standard.S8_5PathAndPainting;
 
-public class TrivialPathDetectorTest
+public class TrivialPathDetectorTest: IDisposable
 {
     private readonly Mock<IGraphicsState> gs = new();
     private readonly Mock<IDrawTarget> target = new();
@@ -19,6 +20,8 @@ public class TrivialPathDetectorTest
         gs.Setup(i => i.CurrentState()).Returns(gState);
         sut = new PathDrawingAdapter(gs.Object, target.Object);
     }
+
+    public void Dispose() => gState.Dispose();
 
     [Test]
     public void NoMoveToIsTrivial()
