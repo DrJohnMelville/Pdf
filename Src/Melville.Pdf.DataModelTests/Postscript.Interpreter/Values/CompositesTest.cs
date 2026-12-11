@@ -7,7 +7,7 @@ namespace Melville.Pdf.DataModelTests.Postscript.Interpreter.Values;
 
 public class CompositesTest
 {
-  public IEnumerable<(PostscriptValue, PostscriptValue, PostscriptValue, IPostscriptComposite)> Tests() => 
+  public IEnumerable<(PostscriptValue, PostscriptValue, PostscriptValue, IPostscriptComposite)> Tests() =>
         [
             (PostscriptValueFactory.Create(0),PostscriptValueFactory.Create(1),PostscriptValueFactory.Create(2), new PostscriptArray(3)),
             (Str("Cab"),Str("Apple"),Str("Bongo"), new PostscriptShortDictionary(5)),

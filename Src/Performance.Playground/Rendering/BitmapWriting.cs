@@ -1,5 +1,6 @@
 ﻿using BenchmarkDotNet.Attributes;
 using Melville.Pdf.ImageExtractor;
+using Melville.Pdf.LowLevel.Filters.JpxDecodeFilters;
 using Melville.Pdf.Model;
 using Melville.Pdf.Model.Renderers.Bitmaps;
 using Melville.Pdf.Model.Renderers.Colors;

@@ -4,6 +4,7 @@
 		<IsPackable>false</IsPackable>
 		<UseAppHost>true</UseAppHost>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<NoWarn>$(NoWarn);TUnit0046</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>

@@ -23,7 +23,7 @@ switch (1)
     {
         new MsBuildArgument("/p:GeneratePackageOnBuild=false")
     }));
-        BenchmarkRunner.Run<BitmapWriting>(config);
+        BenchmarkRunner.Run<RemoveUnusedBytes>(config);
         break;
     case 2:
         for (int i = 0; i < 1_000; i++)
