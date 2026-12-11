@@ -58,14 +58,14 @@ public class S7_3_7_DictionaryOperations
     public async Task TryGetValueSucceedAsync()
     {
         var d = await IndirectTestDictAsync;
-        AAssert.True(d.TryGetValue(KnownNames.Height, out var returned));
+        d.TryGetValue(KnownNames.Height, out var returned).Should().BeTrue();
         Assert.Equal(true, await returned);
     }
     [Test]
     public async Task TryGetValueFailsAsync()
     {
         var d = await IndirectTestDictAsync;
-        AAssert.False(d.TryGetValue(KnownNames.Activation, out var returned));
+        d.TryGetValue(KnownNames.Activation, out var returned).Should().BeFalse();
         Assert.Equal(default(ValueTask<PdfDirectObject>), returned);
     }
     [Test]
