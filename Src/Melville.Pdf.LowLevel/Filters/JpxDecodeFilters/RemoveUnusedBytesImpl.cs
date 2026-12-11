@@ -1,6 +1,9 @@
 ﻿using CoreJ2K.Util;
 using Melville.INPC;
 using System;
+using System.Numerics;
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
 
 namespace Melville.Pdf.LowLevel.Filters.JpxDecodeFilters;
 
@@ -49,8 +52,8 @@ internal static partial class RemoveUnusedBytesImpl
     }
 
 
-    [MacroItem(512,64)]
-    [MacroItem(256,32)]
+    [MacroItem(512,64, typeof(Vector256))]
+    [MacroItem(256,32, typeof(MemoryMarshal))]
     [MacroItem(128, 16)]
     [MacroItem(64, 8)]
     [MacroCode("""
