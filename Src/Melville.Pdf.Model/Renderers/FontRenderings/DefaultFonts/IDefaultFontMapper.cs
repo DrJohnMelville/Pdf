@@ -35,14 +35,10 @@ public interface IDefaultFontMapper
     /// </summary>
     /// <param name="font">The font to look up</param>
     /// <returns></returns>
-    async ValueTask<DefaultFontReference> FontReferenceForAsync(PdfFont font)
-    {
-#pragma warning disable CS0618 // Type or member is obsolete
-        return await FontFromNameAsync(
+    async ValueTask<DefaultFontReference> FontReferenceForAsync(PdfFont font) =>
+        await FontFromNameAsync(
             await font.OsFontNameAsync().CA(),
             await font.FontFlagsAsync().CA()).CA();
-#pragma warning restore CS0618 // Type or member is obsolete
-    }
 
     /// <summary>
     /// Get a Default Font reference for a given PDF Font name.
@@ -50,6 +46,5 @@ public interface IDefaultFontMapper
     /// <param name="font">The PDFName of the font</param>
     /// <param name="flags">The fontflags from the font structure</param>
     /// <returns>A DefaultFontReference from which the font can be built.</returns>
-    [Obsolete("Use the FontReferenceForAsync")]
     ValueTask<DefaultFontReference> FontFromNameAsync(PdfDirectObject font, FontFlags flags);
 }

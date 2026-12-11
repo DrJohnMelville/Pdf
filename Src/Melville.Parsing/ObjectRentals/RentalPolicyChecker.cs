@@ -164,7 +164,6 @@ public partial class RentalPolicyChecker
     }
 }
 
-[Obsolete("Should be used for test only")]
 internal class RentalPolicyTestBase : IDisposable
 {
     private IDisposable ctx = RentalPolicyChecker.RentalScope(null);
