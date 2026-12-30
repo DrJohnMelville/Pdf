@@ -1,11 +1,19 @@
 ﻿# Releases
 
+## 12/30/2026 0.6.9
+- Support (and require) .net 11, use runtime async.
+- Extersive rewrite of streams and paersers.  I now use a novel stream interface instead of stream based on intersection types.  I also have ParsingBuffer and SpanParsingBuffer that replace IByteSource.  These classes allowed much more efficient low level parsers.
+- I did a lot of work arround reliably disposing the ParsingBuffers and streams.  This is more memory efficient..
+- Eliminated use of SequenceReader in the parser.
+- IHasDataAsReadOnlyMemory allows reader implementations that have to eagerly decode the entire stream (think jpeg) to surface the underlying buffer and avoid copying.
+- Several bitmap decoding routines use SIMD to run much faster on capable hardware.
+
 ## 8/7/2026 0.6.8
 - Fix a transparency bug.
 - Fix Type 1 Font Files that use the FontDirectory feature
 - Return Empty when reading an AcroForm from a PDF that has no AcroForm.
-- Use the external bouid of CoreJ2k
-- Multiple fixes arround bitmap rendering/
+- Use the external build of CoreJ2k
+- Multiple fixes arround bitmap rendering.
 - More bugfixes in CFF file parsing including a debug only parsemap feature.
 - Lots of work on CFF parsing.
 - Fixe type 0 font character mapping.
